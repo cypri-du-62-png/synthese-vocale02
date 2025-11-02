@@ -1,0 +1,16 @@
+(function(){
+  if (!("speechSynthesis" in window)) { alert("Pas de synthèse vocale dispo."); return; }
+  const txtNodes = Array.from(document.querySelectorAll(".phrase-a-lire"));
+  txtNodes.forEach(node => {
+    if (node.dataset.ttsInit) return;
+    node.dataset.ttsInit = "1";
+    const btn = document.createElement("button");
+    btn.textContent = "▶ Lire";
+    btn.style.marginLeft = "0.5rem";
+    btn.addEventListener("click", () => {
+      const u = new SpeechSynthesisUtterance(node.textContent.trim());
+      u.lang = "fr-FR"; u.rate = 1; u.pitch = 1; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    });
+    node.after(btn);
+  });
+})();
